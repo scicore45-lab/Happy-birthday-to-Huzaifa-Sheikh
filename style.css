@@ -1,0 +1,93 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #000129;
+  color: rgb(255, 255, 255);
+}
+
+/* Canvas layers */
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#starCanvas {
+  z-index: 0;
+}
+
+#fireworksCanvas {
+  z-index: 1;
+}
+
+/* Birthday message container */
+.birthday-message {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  top: 15vh;
+  padding: 20px;
+}
+
+/* Main message */
+#mainMessage {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  animation: fadeIn 2s ease-in-out forwards;
+}
+
+/* Notes container */
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  animation: fadeInUp 3s ease-in-out forwards;
+}
+
+/* Each note */
+.note {
+  font-size: 1.5rem;
+  max-width: 80%;
+  background: rgba(27, 10, 60, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  padding: 10px 20px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 0 10px rgba(11, 0, 31, 0.2);
+  opacity: 0;
+  animation: showNote 1s ease-in-out forwards;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes showNote {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Staggered animation delays for each note */
+.note:nth-child(1) { animation-delay: 1s; }
+.note:nth-child(2) { animation-delay: 2s; }
+.note:nth-child(3) { animation-delay: 3s; }
+.note:nth-child(4) { animation-delay: 4s; }
